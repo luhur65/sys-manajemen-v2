@@ -230,6 +230,12 @@
                 selectedIndex = (selectedIndex - 1 + currentList.length) % currentList.length;
                 updateActive();
             }
+        } else if (e.key === 'Tab') {
+            // Satu-satunya elemen yang bisa difokus di dalam overlay cuma input ini
+            // (hasil pencarian bukan elemen form) -- tanpa ini, Tab lompat ke elemen
+            // berikutnya di belakang overlay (mis. tombol/grid), bikin fokus kabur dan
+            // keydown di sini jadi mati karena event-nya tidak lagi mendarat di sini.
+            e.preventDefault();
         } else if (e.key === 'Enter') {
             e.preventDefault();
             choose(currentList[selectedIndex]);

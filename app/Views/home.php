@@ -32,6 +32,13 @@
 <script src="<?= asset('libraries/tas-lib/js/webauthn.js') ?>"></script>
 <script>
 $(document).ready(function() {
+    // Dimatikan: prompt "Create a passkey" bawaan browser otomatis muncul
+    // tiap buka home di perangkat yang belum terdaftar, dirasa mengganggu.
+    // Alur aslinya sengaja dibiarkan utuh di bawah (bukan dihapus) supaya
+    // gampang dinyalakan lagi -- cukup ganti true di baris ini.
+    var WEBAUTHN_AUTO_PROMPT_ENABLED = false;
+    if (!WEBAUTHN_AUTO_PROMPT_ENABLED) return;
+
     if (!window.PublicKeyCredential) return;
 
     // Konteks string JavaScript: json_encode menghasilkan literal lengkap
