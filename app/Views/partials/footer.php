@@ -122,14 +122,41 @@
         body.dark-mode #cmdkInputWrap {
             border-bottom-color: #495057;
         }
+        #cmdkInputBox {
+            position: relative;
+            flex: 1 1 auto;
+            margin-left: 10px;
+        }
+        /* Lapisan "ghost" di belakang input: bagian yang sudah diketik dibuat
+           transparan (cuma buat jaga lebar biar sejajar dengan kursor), sisanya
+           (saran dari menu yang lagi di-highlight) ditampilkan abu-abu. */
+        #cmdkGhost {
+            position: absolute;
+            inset: 0;
+            display: flex;
+            align-items: center;
+            font-size: 16px;
+            white-space: pre;
+            overflow: hidden;
+            pointer-events: none;
+        }
+        #cmdkGhost .cmdk-ghost-typed {
+            color: transparent;
+        }
+        #cmdkGhost .cmdk-ghost-suggestion {
+            color: #adb5bd;
+        }
+        body.dark-mode #cmdkGhost .cmdk-ghost-suggestion {
+            color: #868e96;
+        }
         #cmdkInput {
+            position: relative;
             border: 0;
             outline: none;
-            flex: 1 1 auto;
+            width: 100%;
             font-size: 16px;
             background: transparent;
             color: inherit;
-            margin-left: 10px;
         }
         #cmdkEsc {
             font-size: 11px;
@@ -175,6 +202,12 @@
             color: #6c757d;
             margin-left: 6px;
         }
+        #cmdkResults mark.cmdk-hl {
+            background: #ffe066;
+            color: #212529;
+            padding: 0;
+            border-radius: 2px;
+        }
         #cmdkEmpty {
             padding: 24px 16px;
             text-align: center;
@@ -204,7 +237,10 @@
         <div id="cmdkBox">
             <div id="cmdkInputWrap">
                 <i class="fas fa-search"></i>
-                <input id="cmdkInput" type="text" placeholder="Cari menu..." autocomplete="off">
+                <div id="cmdkInputBox">
+                    <div id="cmdkGhost" aria-hidden="true"></div>
+                    <input id="cmdkInput" type="text" placeholder="Cari menu..." autocomplete="off">
+                </div>
                 <span id="cmdkEsc">Esc</span>
             </div>
             <div id="cmdkResults"></div>
