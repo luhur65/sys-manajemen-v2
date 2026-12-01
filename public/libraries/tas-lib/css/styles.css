@@ -391,6 +391,13 @@ input[type=text]:focus,input[type=password]:focus, .select2-selection:focus {
 	padding-bottom: 0.5rem !important;
 }
 
+/* adminlte-customized.min.css menghapus padding breadcrumb (.content-header
+   .breadcrumb { padding: 0 }), jadi teksnya nempel rata kiri segaris dengan
+   tombol hamburger sidebar. Dikembalikan padding-left secukupnya saja. */
+.content-header .breadcrumb {
+	padding-left: 0.5rem;
+}
+
 .autonumeric {
 	text-align: right !important;
 }

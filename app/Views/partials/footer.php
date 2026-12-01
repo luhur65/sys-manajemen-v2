@@ -84,6 +84,139 @@
     </div>
     <?php endif; ?>
 
+    <?php if (session()->has(SESSION_NAME . 'logged_in')): ?>
+    <!-- Command Palette (Ctrl+K) -->
+    <style>
+        #cmdkOverlay {
+            display: none;
+            position: fixed;
+            inset: 0;
+            z-index: 10060;
+            background: rgba(0, 0, 0, .5);
+            align-items: flex-start;
+            justify-content: center;
+            padding-top: 10vh;
+        }
+        #cmdkBox {
+            width: 95%;
+            max-width: 640px;
+            max-height: 70vh;
+            background: #fff;
+            border-radius: 8px;
+            box-shadow: 0 10px 40px rgba(0,0,0,.25);
+            display: flex;
+            flex-direction: column;
+            overflow: hidden;
+        }
+        body.dark-mode #cmdkBox {
+            background: #343a40;
+            color: #e9ecef;
+        }
+        #cmdkInputWrap {
+            display: flex;
+            align-items: center;
+            padding: 12px 16px;
+            border-bottom: 1px solid #dee2e6;
+            flex: 0 0 auto;
+        }
+        body.dark-mode #cmdkInputWrap {
+            border-bottom-color: #495057;
+        }
+        #cmdkInput {
+            border: 0;
+            outline: none;
+            flex: 1 1 auto;
+            font-size: 16px;
+            background: transparent;
+            color: inherit;
+            margin-left: 10px;
+        }
+        #cmdkEsc {
+            font-size: 11px;
+            border: 1px solid #ced4da;
+            border-radius: 4px;
+            padding: 1px 6px;
+            color: #6c757d;
+        }
+        #cmdkResults {
+            overflow-y: auto;
+            flex: 1 1 auto;
+        }
+        #cmdkResults .cmdk-section-title {
+            font-size: 11px;
+            text-transform: uppercase;
+            color: #6c757d;
+            padding: 10px 16px 4px;
+        }
+        #cmdkResults .cmdk-item {
+            display: flex;
+            align-items: center;
+            padding: 10px 16px;
+            cursor: pointer;
+            gap: 10px;
+        }
+        #cmdkResults .cmdk-item.active {
+            background: #007bff;
+            color: #fff;
+        }
+        #cmdkResults .cmdk-item.active .cmdk-breadcrumb {
+            color: rgba(255,255,255,.75);
+        }
+        #cmdkResults .cmdk-item i {
+            width: 16px;
+            text-align: center;
+            color: #6c757d;
+        }
+        #cmdkResults .cmdk-item.active i {
+            color: #fff;
+        }
+        .cmdk-breadcrumb {
+            font-size: 12px;
+            color: #6c757d;
+            margin-left: 6px;
+        }
+        #cmdkEmpty {
+            padding: 24px 16px;
+            text-align: center;
+            color: #6c757d;
+            font-size: 13px;
+        }
+        #cmdkFooter {
+            flex: 0 0 auto;
+            border-top: 1px solid #dee2e6;
+            padding: 8px 16px;
+            font-size: 12px;
+            color: #6c757d;
+            display: flex;
+            gap: 16px;
+        }
+        body.dark-mode #cmdkFooter {
+            border-top-color: #495057;
+        }
+        #cmdkFooter kbd {
+            background: #e9ecef;
+            border-radius: 3px;
+            padding: 1px 5px;
+            color: #495057;
+        }
+    </style>
+    <div id="cmdkOverlay">
+        <div id="cmdkBox">
+            <div id="cmdkInputWrap">
+                <i class="fas fa-search"></i>
+                <input id="cmdkInput" type="text" placeholder="Cari menu..." autocomplete="off">
+                <span id="cmdkEsc">Esc</span>
+            </div>
+            <div id="cmdkResults"></div>
+            <div id="cmdkFooter">
+                <span><kbd>&uarr;</kbd><kbd>&darr;</kbd> pilih</span>
+                <span><kbd>&crarr;</kbd> buka</span>
+                <span><kbd>Esc</kbd> tutup</span>
+            </div>
+        </div>
+    </div>
+    <?php endif; ?>
+
     <!-- Bootstrap 4 -->
     <script src="<?= asset('libraries/adminlte/plugins/bootstrap/js/bootstrap.bundle.min.js') ?>"></script>
 
@@ -138,6 +271,9 @@
 
     <!-- TAS Libraries -->
     <script src="<?= asset('libraries/tas-lib/js/mains.js') ?>"></script>
+    <?php if (session()->has(SESSION_NAME . 'logged_in')): ?>
+    <script src="<?= asset('libraries/tas-lib/js/commandPalette.js') ?>"></script>
+    <?php endif; ?>
     <script src="<?= asset('libraries/tas-lib/js/lazyLoadingGridMonolith.js') ?>"></script>
     <script src="<?= asset('libraries/tas-lib/js/lazyLoadingGridHelper.js') ?>"></script>
     <!-- <script src="<?= asset('libraries/tas-lib/js/lookup-columns.js') ?>"></script> -->

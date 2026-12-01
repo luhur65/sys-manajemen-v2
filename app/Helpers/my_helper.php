@@ -92,7 +92,7 @@ function print_recursive_list($data)
     return $str;
 }
 
-function print_sidebar_menu($data)
+function print_sidebar_menu($data, $breadcrumb = '')
 {
     $str = "";
 
@@ -110,7 +110,13 @@ function print_sidebar_menu($data)
             ? $list['link']
             : $menuexe;
 
-        $subchild = print_sidebar_menu($list['child']);
+        // Breadcrumb dipakai command palette (Ctrl+K) untuk menampilkan konteks
+        // kategori tanpa harus menelusuri DOM parent <li> saat pencarian.
+        $childBreadcrumb = ($breadcrumb !== '')
+            ? $breadcrumb . ' / ' . $list['menuname']
+            : $list['menuname'];
+
+        $subchild = print_sidebar_menu($list['child'], $childBreadcrumb);
         $hasChild = ($subchild != '');
 
         $str .= '<li class="nav-item">';
@@ -121,9 +127,10 @@ function print_sidebar_menu($data)
         // untuk menanam skrip di seluruh aplikasi, jadi tiap potongan disaring
         // sesuai konteksnya: 'attr' untuk yang masuk ke dalam atribut, escaping
         // HTML biasa untuk yang menjadi teks.
-        $str .= '<a 
-                    id="link-' . esc(strtolower((string) $list['menuname']), 'attr') . '" 
-                    href="' . esc($menuexe, 'attr') . '" 
+        $str .= '<a
+                    id="link-' . esc(strtolower((string) $list['menuname']), 'attr') . '"
+                    href="' . esc($menuexe, 'attr') . '"
+                    data-breadcrumb="' . esc($breadcrumb, 'attr') . '"
                     class="nav-link">';
 
         // DENGAN ICON
